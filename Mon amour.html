@@ -574,5 +574,97 @@
           Ce que j'ai à t'offrir de plus précieux, c'est mon amour sincère et ma promesse d'être là pour toi, quoi qu'il arrive. J'espère que ce présent te touchera et te rappellera combien tu comptes pour moi.
         </p>
       </div>
-      <div
-        
+      <div class="btn-stack">
+        <button class="btn-primary" onclick="goStep(8)">Lire mon dernier message 💌</button>
+      </div>
+    </section>
+
+    <!-- ÉTAPE 8 : Dernier message + vœu + WhatsApp -->
+    <section class="hidden" id="step8">
+      <div class="hero-emoji">👑</div>
+      <h1>Encore joyeux anniversaire, Madame MANDE</h1>
+      <div class="letter-box">
+        <p>
+          Je t'aime, je tiens à toi et je te renouvelle ma promesse d'être là pour toi. Que cette nouvelle année t'apporte la paix, la santé, la réussite et tout l'amour que tu mérites.
+        </p>
+      </div>
+      <textarea id="wishInput" placeholder="Écris ton vœu d'anniversaire ou un message pour moi ici..."></textarea>
+      <div class="recap-box" id="recapBox"></div>
+      <div class="btn-stack">
+        <button class="btn-primary" onclick="sendWhatsApp()">Envoyer ma réponse sur WhatsApp 💬</button>
+        <button class="btn-soft" onclick="burstCelebration(60)">Encore des confettis 🎆</button>
+      </div>
+      <p class="signature">Avec tout mon amour, je serai toujours là pour toi ❤️</p>
+    </section>
+  </main>
+
+  <script>
+    const PHONE_NUMBER = "22664414494";
+    let selectedVibe = "La promesse d’être là pour toi, avec constance et loyauté";
+    let wifeAnswer = "Oui, je le pense et je veux réellement être ta femme ❤️";
+    let dodgeCount = 0;
+    let meterLevel = 25;
+
+    const dodgeMessages = [
+      "Tu sais bien que je t'aime et que je tiens à toi, clique sur Oui ! 😂",
+      "Ce bouton préfère s'éclipser 😉",
+      "Il glisse encore plus loin ! ⚡",
+      "Le bouton juste au-dessus t'attend ❤️"
+    ];
+
+    function goStep(stepNum) {
+      for (let i = 1; i <= 8; i++) {
+        const el = document.getElementById("step" + i);
+        el.classList.add("hidden");
+        el.classList.remove("step-anim");
+      }
+
+      const target = document.getElementById("step" + stepNum);
+      target.classList.remove("hidden");
+      void target.offsetWidth;
+      target.classList.add("step-anim");
+
+      const badges = {
+        1: "Étape 1 • Joyeux Anniversaire",
+        2: "Étape 2 • Question 1",
+        3: "Étape 3 • Question 2",
+        4: "Étape 4 • Question 3",
+        5: "Étape 5 • Question Sérieuse",
+        6: "Étape 6 • Question Cadeau",
+        7: "Étape 7 • Ton Cadeau",
+        8: "Étape 8 • Dernier Message"
+      };
+      document.getElementById("stepBadge").textContent = badges[stepNum];
+      document.getElementById("progressBar").style.width = Math.round((stepNum / 8) * 100) + "%";
+
+      if (stepNum === 7) {
+        burstCelebration(38);
+      }
+
+      if (stepNum === 8) {
+        updateRecap();
+        burstCelebration(55);
+      }
+    }
+
+    function dodgeButton() {
+      const btn = document.getElementById("runawayBtn");
+      const card = document.getElementById("mainCard");
+      dodgeCount++;
+
+      const randX = Math.round((Math.random() * 2 - 1) * 115);
+      const randY = Math.round((Math.random() * 2 - 1) * 75);
+
+      btn.style.transform = `translate(${randX}px, ${randY}px) rotate(${randX * 0.08}deg)`;
+      card.classList.remove("shake");
+      void card.offsetWidth;
+      card.classList.add("shake");
+
+      document.getElementById("joke1").textContent =
+        dodgeMessages[Math.min(dodgeCount - 1, dodgeMessages.length - 1)];
+    }
+
+    function pickChoice(btnEl, label) {
+      selectedVibe = label;
+      btnEl.parentElement.querySelectorAll(".option-chip").forEach((b) => b.classList.remove("selected"));
+      btnEl.classList.add("selecte
