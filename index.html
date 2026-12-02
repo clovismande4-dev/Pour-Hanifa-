@@ -8,8 +8,8 @@
   <style>
     :root {
       --wine: #701c27;
-      --wine-dark: #4b0f17;
-      --wine-light: #9e2a3b;
+      --wine-dark: #490d15;
+      --wine-light: #a32b3d;
       --rose: #fcebe9;
       --rose-soft: #fff6f5;
       --gold: #d49b35;
@@ -25,13 +25,13 @@
 
     body {
       min-height: 100vh;
-      padding: 22px 16px 40px;
+      padding: 22px 15px 44px;
       display: grid;
       place-items: center;
       overflow-x: hidden;
       color: var(--text);
       font-family: 'Georgia', serif;
-      background: radial-gradient(circle at top, #fff7f6 0%, #fcebe9 48%, #f3d2cf 100%);
+      background: radial-gradient(circle at top, #fff8f7 0%, #fcebe9 48%, #f2cfcc 100%);
       position: relative;
     }
 
@@ -60,10 +60,10 @@
         opacity: 0.95;
       }
       50% {
-        transform: translateY(-54vh) translateX(24px) rotate(15deg) scale(1.08);
+        transform: translateY(-54vh) translateX(24px) rotate(16deg) scale(1.08);
       }
       100% {
-        transform: translateY(-115vh) translateX(-20px) rotate(-15deg) scale(0.95);
+        transform: translateY(-115vh) translateX(-20px) rotate(-16deg) scale(0.95);
         opacity: 0;
       }
     }
@@ -91,13 +91,13 @@
     .card {
       position: relative;
       z-index: 10;
-      width: min(100%, 510px);
-      padding: 34px 24px 30px;
+      width: min(100%, 520px);
+      padding: 34px 22px 30px;
       border-radius: 26px;
       text-align: center;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
-      border: 1.5px solid #efd2cf;
+      border: 1.5px solid #efd0d3;
       box-shadow: 0 22px 60px rgba(112, 28, 39, 0.18);
       animation: cardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
@@ -130,13 +130,13 @@
     }
 
     .step-anim {
-      animation: stepFadeIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: stepFadeIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     @keyframes stepFadeIn {
       from {
         opacity: 0;
-        transform: translateY(16px) scale(0.98);
+        transform: translateY(15px) scale(0.98);
       }
       to {
         opacity: 1;
@@ -149,7 +149,7 @@
       font-family: Arial, sans-serif;
       font-size: 10.5px;
       font-weight: bold;
-      letter-spacing: 1.8px;
+      letter-spacing: 1.7px;
       text-transform: uppercase;
       color: var(--wine);
       background: var(--rose-soft);
@@ -170,7 +170,7 @@
 
     .progress-bar {
       height: 100%;
-      width: 14%;
+      width: 11%;
       border-radius: 999px;
       background: linear-gradient(90deg, var(--gold), var(--wine-light), var(--wine));
       transition: width 0.45s ease;
@@ -190,8 +190,8 @@
     }
 
     h1 {
-      font-size: 24px;
-      line-height: 1.35;
+      font-size: 23px;
+      line-height: 1.36;
       color: var(--wine);
       font-weight: normal;
       margin-bottom: 12px;
@@ -211,8 +211,30 @@
       padding: 18px 16px;
       text-align: left;
       font-size: 14.5px;
-      line-height: 1.75;
+      line-height: 1.78;
       color: #362224;
       margin: 14px 0 18px;
+      box-shadow: inset 0 0 0 1px rgba(112, 28, 39, 0.06);
+    }
 
-    
+    .letter-box p + p {
+      margin-top: 12px;
+    }
+
+    .doubt-bubble {
+      background: #fff2f0;
+      border: 1px dashed #d6949c;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--wine);
+      margin: 12px 0 16px;
+      animation: stepFadeIn 0.35s ease;
+    }
+
+    .gift-photo-wrap {
+      margin: 16px auto 18px;
+      border-radius: 18px;
+      overflow:
+        
