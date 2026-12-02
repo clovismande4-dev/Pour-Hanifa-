@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joyeux Anniversaire — Madame MANDE</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #2b0914;
+      color: #fff5f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .box {
+      width: 100%;
+      max-width: 500px;
+      background: #3d0e1d;
+      border: 1px solid #ff7597;
+      border-radius: 20px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.7rem;
+      color: #ffd166;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      font-size: 1.1rem;
+      color: #ff9ebb;
+      margin-bottom: 10px;
+    }
+
+    .emojis {
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+      animation: beat 1.5s infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .countdown {
+      background: #240610;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+
+    .countdown-title {
+      font-size: 0.85rem;
+      color: #ffd166;
+      margin-bottom: 8px;
+    }
+
+    .time {
+      font-size: 1.15rem;
+      font-weight: bold;
+      color: #ffffff;
+    }
+
+    .letter {
+      background: #240610;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+      text-align: left;
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    .letter p {
+      margin-bottom: 10px;
+    }
+
+    .letter p:last-child {
+      margin-bottom: 0;
+      color: #ff9ebb;
+    }
+
+    .question-box {
+      background: #240610;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .question-box p {
+      font-weight: bold;
+      margin-bottom: 10px;
+      font-size: 1.02rem;
+    }
+
+    .percent {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #ffd166;
+      margin-bottom: 10px;
+      transition: transform 0.2s;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #ff2e63;
+      margin-bottom: 12px;
+    }
+
+    .reply {
+      color: #ffd166;
+      font-size: 0.95rem;
+      min-height: 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Joyeux Anniversaire</h1>
+    <div class="sub">Mon amour, Madame MANDE</div>
+    <div class="emojis">❤️ 🫦 🫦 😘</div>
+
+    <div class="countdown">
+      <div class="countdown-title" id="cdTitle">Compte à rebours</div>
+      <div class="time" id="cdTime">Chargement...</div>
+    </div>
+
+    <div class="letter">
+      <p>
+        Mon amour, en ce jour spécial, je voulais simplement te dire à quel point tu comptes pour moi.
+        Ta présence, ton sourire et ta douceur rendent mes jours plus beaux.
+      </p>
+      <p>
+        Je te souhaite une année remplie de joie, de paix et de bonheur.
+        Joyeux anniversaire Madame MANDE, mon cœur est à toi. ❤️🫦🫦😘
+      </p>
+    </div>
+
+    <div class="question-box">
+      <p>Tu m'aimes à combien pour cent ?</p>
+      <div class="percent" id="percentText">100%</div>
+      <input id="loveRange" type="range" min="0" max="200" value="100" />
+      <div class="reply" id="replyText">100% pile ! C'est exactement ce que je ressens pour toi ❤️😘</div>
+    </div>
+  </div>
+
+  <script>
+    // Change la date ici si besoin (AAAA-MM-JJTHH:MM:SS)
+    const cible = new Date("2026-12-25T00:00:00").getTime();
+    const cdTime = document.getElementById("cdTime");
+    const cdTitle = document.getElementById("cdTitle");
+
+    function majCompte() {
+      const diff = cible - Date.now();
+      if (diff <= 0) {
+        cdTitle.textContent = "C'est le grand jour !";
+        cdTime.textContent = "Joyeux anniversaire mon amour ❤️";
+        return;
+      }
+      const j = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      cdTime.textContent = j + "j " + h + "h " + m + "m " + s + "s";
+    }
+
+    majCompte();
+    setInterval(majCompte, 1000);
+
+    const range = document.getElementById("loveRange");
+    const percentText = document.getElementById("percentText");
+    const replyText = document.getElementById("replyText");
+
+    range.addEventListener("input", function () {
+      const val = Number(range.value);
+      percentText.textContent = val + "%";
+      percentText.style.transform = "scale(" + (1 + val / 400) + ")";
+
+      if (val < 50) {
+        replyText.textContent = "Seulement " + val + "% ?! Tu me fais peur là 😂❤️";
+      } else if (val < 100) {
+        replyText.textContent = val + "% ! On se rapproche du maximum 😘";
+      } else if (val === 100) {
+        replyText.textContent = "100% pile ! C'est exactement ce que je ressens pour toi ❤️😘";
+      } else {
+        replyText.textContent = val + "% ?! Tu fais exploser le compteur d'amour 🫦❤️";
+      }
+    });
+  </script>
+</body>
+</html>
