@@ -3,238 +3,80 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#701c27" />
   <title>Joyeux anniversaire, Madame MANDE ❤️</title>
   <style>
-    :root {
-      --wine: #701c27;
-      --wine-dark: #490d15;
-      --wine-light: #a32b3d;
-      --rose: #fcebe9;
-      --rose-soft: #fff6f5;
-      --gold: #d49b35;
-      --text: #2c2223;
-      --muted: #786567;
-    }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:18px; font-family:Georgia,serif; background:#fcebe9; color:#2c2223; overflow-x:hidden; }
+    .card { width:min(100%,420px); background:#fff; padding:24px 18px; border-radius:20px; text-align:center; box-shadow:0 14px 35px rgba(112,28,39,.15); position:relative; z-index:2; }
+    .hide { display:none; }
+    h1 { font-size:21px; color:#701c27; margin:8px 0 12px; font-weight:normal; }
+    p { font-size:14px; line-height:1.6; margin-bottom:12px; }
+    button { width:100%; max-width:290px; padding:11px 16px; margin:5px auto; display:block; border-radius:10px; border:1.5px solid #701c27; font-family:inherit; font-size:14px; cursor:pointer; }
+    .yes { background:#701c27; color:#fff; font-weight:bold; }
+    .no { background:#fff; color:#701c27; }
+    .flee { background:#fff; color:#777; border-color:#ddd; max-width:190px; transition:transform .15s; }
+    img { width:100%; max-width:250px; border-radius:14px; margin:8px auto 12px; display:block; }
+    textarea { width:100%; min-height:70px; padding:10px; border-radius:10px; border:1px solid #dfb; margin-bottom:10px; font-family:inherit; }
+    .fx { position:fixed; top:-20px; pointer-events:none; animation:fall 2.6s linear forwards; z-index:20; }
+    @keyframes fall { to { transform:translateY(105vh) rotate(540deg); opacity:0; } }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="e1">
+      <div style="font-size:38px">🎂</div>
+      <h1>Joyeux anniversaire, Madame MANDE ❤️</h1>
+      <p>Je tiens énormément à toi. Ton sourire compte beaucoup pour moi et j'aime tout ce qu'on partage.</p>
+      <button class="yes" onclick="go(2)">Commencer ✨</button>
+      <button class="no" onclick="boom(20)">Confettis 🎉</button>
+    </div>
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <div id="e2" class="hide">
+      <h1>Tu sais à quel point je tiens à toi ?</h1>
+      <p id="msg2"></p>
+      <button class="yes" onclick="go(3)">Oui, énormément 💖</button>
+      <button class="flee" id="flee" onmouseover="run()" ontouchstart="run()" onclick="run()">Pas trop sûre...</button>
+    </div>
 
-    body {
-      min-height: 100vh;
-      padding: 22px 15px 44px;
-      display: grid;
-      place-items: center;
-      overflow-x: hidden;
-      color: var(--text);
-      font-family: 'Georgia', serif;
-      background: radial-gradient(circle at top, #fff8f7 0%, #fcebe9 48%, #f2cfcc 100%);
-      position: relative;
-    }
+    <div id="e3" class="hide">
+      <h1>Qu'est-ce que tu préfères ensemble ?</h1>
+      <button class="no" onclick="pick('Nos fous rires')">😂 Nos fous rires</button>
+      <button class="no" onclick="pick('Notre complicité')">🥰 Notre complicité</button>
+      <button class="yes" onclick="go(4)">Suivant ➡️</button>
+    </div>
 
-    .fx-layer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 1;
-    }
+    <div id="e4" class="hide">
+      <h1 id="gt">Est-ce que mon cadeau te plaît ?</h1>
+      <p id="gs">Dis-moi franchement...</p>
+      <button class="yes" id="gy" onclick="giftOk()">Oui, il me plaît ! 😍</button>
+      <button class="no" onclick="gs.textContent='Alors clique sur Oui 😉'">Attends... 🙈</button>
+    </div>
 
-    .floating-item {
-      position: absolute;
-      bottom: -45px;
-      animation: floatUp linear forwards;
-      user-select: none;
-      filter: drop-shadow(0 4px 10px rgba(112, 28, 39, 0.16));
-    }
+    <div id="e5" class="hide">
+      <h1>Merci mon cœur ❤️</h1>
+      <img src="cadeau.jpg" alt="Cadeau" onerror="this.style.display='none'" />
+      <p><strong>Désolé, je sais que ce n'est pas le plus cher, mais j'espère du fond du cœur qu'il te plaira.</strong></p>
+      <textarea id="w" placeholder="Un petit vœu..."></textarea>
+      <button class="yes" onclick="send()">Envoyer sur WhatsApp 💬</button>
+      <button class="no" onclick="boom(35)">Encore des confettis 🎆</button>
+    </div>
+  </div>
 
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) translateX(0) rotate(0deg) scale(0.75);
-        opacity: 0;
-      }
-      12% {
-        opacity: 0.95;
-      }
-      50% {
-        transform: translateY(-54vh) translateX(24px) rotate(16deg) scale(1.08);
-      }
-      100% {
-        transform: translateY(-115vh) translateX(-20px) rotate(-16deg) scale(0.95);
-        opacity: 0;
-      }
-    }
-
-    .confetti-piece {
-      position: fixed;
-      top: -18px;
-      border-radius: 3px;
-      pointer-events: none;
-      z-index: 60;
-      animation: confettiFall var(--dur, 2.9s) cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-    }
-
-    @keyframes confettiFall {
-      0% {
-        transform: translateY(0) rotate(0deg) translateX(0);
-        opacity: 1;
-      }
-      100% {
-        transform: translateY(108vh) rotate(760deg) translateX(var(--drift, 45px));
-        opacity: 0;
-      }
-    }
-
-    .card {
-      position: relative;
-      z-index: 10;
-      width: min(100%, 520px);
-      padding: 34px 22px 30px;
-      border-radius: 26px;
-      text-align: center;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border: 1.5px solid #efd0d3;
-      box-shadow: 0 22px 60px rgba(112, 28, 39, 0.18);
-      animation: cardEnter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes cardEnter {
-      from {
-        opacity: 0;
-        transform: translateY(30px) scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .card.shake {
-      animation: cardShake 0.42s ease;
-    }
-
-    @keyframes cardShake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-8px) rotate(-1deg); }
-      40% { transform: translateX(8px) rotate(1deg); }
-      60% { transform: translateX(-6px); }
-      80% { transform: translateX(6px); }
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .step-anim {
-      animation: stepFadeIn 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @keyframes stepFadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(15px) scale(0.98);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    .top-badge {
-      display: inline-block;
-      font-family: Arial, sans-serif;
-      font-size: 10.5px;
-      font-weight: bold;
-      letter-spacing: 1.7px;
-      text-transform: uppercase;
-      color: var(--wine);
-      background: var(--rose-soft);
-      border: 1px solid #f2cfd2;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .progress-wrap {
-      width: 100%;
-      height: 8px;
-      background: #f3e4e2;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 22px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 11%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--gold), var(--wine-light), var(--wine));
-      transition: width 0.45s ease;
-    }
-
-    .hero-emoji {
-      font-size: 48px;
-      line-height: 1;
-      margin-bottom: 14px;
-      display: inline-block;
-      animation: pulseBeat 1.7s infinite ease-in-out;
-    }
-
-    @keyframes pulseBeat {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.15); }
-    }
-
-    h1 {
-      font-size: 23px;
-      line-height: 1.36;
-      color: var(--wine);
-      font-weight: normal;
-      margin-bottom: 12px;
-    }
-
-    .lead {
-      font-size: 15px;
-      line-height: 1.7;
-      color: var(--text);
-      margin-bottom: 16px;
-    }
-
-    .letter-box {
-      background: var(--rose-soft);
-      border-left: 4px solid var(--wine);
-      border-radius: 16px;
-      padding: 18px 16px;
-      text-align: left;
-      font-size: 14.5px;
-      line-height: 1.78;
-      color: #362224;
-      margin: 14px 0 18px;
-      box-shadow: inset 0 0 0 1px rgba(112, 28, 39, 0.06);
-    }
-
-    .letter-box p + p {
-      margin-top: 12px;
-    }
-
-    .doubt-bubble {
-      background: #fff2f0;
-      border: 1px dashed #d6949c;
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 14px;
-      font-style: italic;
-      color: var(--wine);
-      margin: 12px 0 16px;
-      animation: stepFadeIn 0.35s ease;
-    }
-
-    .gift-photo-wrap {
-      margin: 16px auto 18px;
-      border-radius: 18px;
-      overflow:
-        
+  <script>
+    const PHONE="22664414494";
+    let vibe="Tout ensemble", step=0;
+    const g=[
+      ["Est-ce que mon cadeau te plaît ?","Dis-moi franchement...","Oui, il me plaît ! 😍"],
+      ["T'es sûre ? 🤔","Vraiment sûre ?","Oui, je suis sûre ! 💖"],
+      ["Hummm c'est vrai ? 🧐","Hummm... c'est vrai ?","Oui c'est vrai ! 🥰"],
+      ["Sérieux ?! 😳","4ème fois : sérieux ?","Sérieux, j'adore ! 🔥"]
+    ];
+    function go(n){ [1,2,3,4,5].forEach(i=>document.getElementById("e"+i).classList.add("hide")); document.getElementById("e"+n).classList.remove("hide"); if(n===4){step=0;drawG();} if(n===5)boom(30); }
+    function run(){ flee.style.transform=`translate(${(Math.random()*140-70)|0}px,${(Math.random()*70-35)|0}px)`; msg2.textContent="Ce bouton s'enfuit 😂"; }
+    function pick(v){ vibe=v; boom(10); go(4); }
+    function drawG(){ gt.textContent=g[step][0]; gs.textContent=g[step][1]; gy.textContent=g[step][2]; }
+    function giftOk(){ step++; boom(12); step<g.length ? drawG() : go(5); }
+    function send(){ const txt=`Joyeux anniversaire ❤️ ! ${vibe}. Cadeau validé 4 fois 😂.`+(w.value.trim()?` Vœu : ${w.value.trim()}`:""); window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(txt)}`,"_blank"); }
+    function boom(n){ for(let i=0;i<n;i++){ const d=document.createElement("div"); d.className="fx"; d.textContent=["❤️","🎉","✨","💖"][i%4]; d.style.left=(Math.random()*100)+"vw"; d.style.fontSize="20px"; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); } }
+  </script>
+</body>
+</html>
